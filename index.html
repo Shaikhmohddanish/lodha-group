@@ -495,397 +495,7 @@ iframe {width: 100%;height: 38vh;border: 2px solid #d7d7d7;}
    
    
 
-      <section class="similar-projects-static" id="similar-projects">
-         <style>
-            .similar-projects-static{padding:50px 0;background:#f8f5ec;overflow:hidden;}
-            .similar-projects-static .similar-projects-inner{width:min(1180px,92%);margin:0 auto;}
-            .similar-projects-static .similar-heading{text-align:center;margin-bottom:26px;color:#1f1f1f;font-size:30px;font-weight:700;}
-            .similar-projects-static .similar-window{overflow:hidden;position:relative;}
-            .similar-projects-static .similar-track{display:flex;gap:18px;width:100%;padding:8px 0 18px;transition:transform .45s ease;will-change:transform;transform:translateX(0);}
-            .similar-projects-static .similar-track:hover{transition-duration:.45s;}
-            .similar-nav{position:absolute;top:42%;z-index:3;width:42px;height:42px;border:0;border-radius:50%;background:#9c7a22;color:#fff;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center;transform:translateY(-50%);box-shadow:0 8px 18px rgba(0,0,0,.18);cursor:pointer;padding:0;}
-            .similar-prev{left:10px;}
-            .similar-next{right:10px;}
-            .similar-nav:hover{background:#1f1f1f;}
-            .similar-project-card{width:calc((100% - 36px) / 3);min-width:calc((100% - 36px) / 3);flex:0 0 calc((100% - 36px) / 3);background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 12px 28px rgba(0,0,0,.08);overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
-            .similar-project-card:hover,.similar-project-card.is-touch-centered{transform:translateY(-6px);border-color:#9c7a22;box-shadow:0 18px 36px rgba(0,0,0,.16);}
-            .similar-project-card img{display:block;width:100%;height:205px;object-fit:cover;object-position:top;}
-            .similar-project-body{padding:18px;text-align:left;}
-            .similar-project-body h3{margin:0 0 8px;font-size:16px;font-weight:700;color:#1f1f1f;text-transform:uppercase;}
-            .similar-project-body p{margin:0 0 10px;color:#555;font-size:14px;line-height:1.45;}
-            .similar-project-body span{display:block;color:#333;font-size:13px;line-height:1.5;}
-            .similar-project-body strong{display:block;margin:12px 0;color:#9c7a22;font-size:14px;}
-            .similar-project-btn{display:inline-block;padding:9px 18px;background:#9c7a22;color:#fff!important;text-decoration:none!important;font-size:13px;font-weight:700;}
-            @keyframes similarProjectScroll{from{transform:translateX(0);}to{transform:translateX(calc(-1 * var(--similar-scroll-distance,2296px)));}}
-            @media(max-width:767px){.similar-projects-static{padding:34px 0;}.similar-projects-static .similar-heading{font-size:24px;}.similar-projects-static .similar-track{width:100%;gap:0;}.similar-project-card{width:100%;min-width:100%;flex:0 0 100%;}.similar-project-card img{height:175px;}.similar-nav{display:flex;width:36px;height:36px;font-size:24px;line-height:1;}.similar-prev{left:6px;}.similar-next{right:6px;}}
-         </style>
-         <div class="similar-projects-inner">
-            <h2 class="similar-heading">Lodha Other Projects</h2>
-            <div class="similar-window">
-               <button class="similar-nav similar-prev" type="button" aria-label="Previous project" onclick="similarProjectMove(this,-1)">9</button>
-               <button class="similar-nav similar-next" type="button" aria-label="Next project" onclick="similarProjectMove(this,1)">:</button>
-               <div class="similar-track">
-			   <article class="similar-project-card">
-               <a href="../lodha-aureus/"><img src="images/project-lodha-aureus.webp" alt="Lodha Aureus"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Aureus</h3>
-                  <p>At Sewri</p>
-                  <span>2 & 3 & 4 BHK Apartment</span>
-                  <strong>Starts at ₹ 4.6 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-aureus/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-stella/"><img src="images/project-lodha-riservo.webp" alt="Lodha Stella"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Riservo</h3>
-                  <p>At Thane West</p>
-                  <span>3 & 4 BHK Apartment</span>
-                  <strong>Starts at ₹ 3.06 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-stella/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-casa/"><img src="images/project-lodha-casa.webp" alt="Lodha Casa Premier"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Casa Premier</h3>
-                  <p>At Dombivli</p>
-                  <span>2 & 3 BHK Apartment</span>
-                  <strong>Starts at ₹ 70 Lakh* </strong>
-                  <a class="similar-project-btn" href="../lodha-casa/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-sovrano/"><img src="images/project-lodha-sovrano.webp" alt="Lodha Sovrano"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Sovrano</h3>
-                  <p>At Jogeshwari</p>
-                  <span>2 & 3 BHK Apartment</span>
-                  <strong>Starts at ₹ 2.99 Cr*</strong>
-                  <a class="similar-project-btn" href="../lodha-sovrano/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-bellagio/"><img src="images/project-lodha-bellagio.webp" alt="Lodha Bellagio"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Bellagio</h3>
-                  <p>At Powai</p>
-                  <span>2, 3 & 4 BHK Apartment</span>
-                  <strong>Starts at ₹ 3.04 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-bellagio/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-bel/"><img src="images/project-lodha-bel-air.webp" alt="Lodha Bel Air"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Bel Air</h3>
-                  <p>At Jogeshwari</p>
-                  <span>2 & 3 BHK Apartment</span>
-                  <strong>Starts at ₹ 2.99 Cr*</strong>
-                  <a class="similar-project-btn" href="../lodha-bel/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-elanor/"><img src="images/project-lodha-elanor.webp" alt="Lodha Elanor"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Elanor</h3>
-                  <p>At Thane West</p>
-                  <span>3 BHK Apartment</span>
-                  <strong>Starts at ₹ 2.24 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-elanor/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-acenza/"><img src="images/project-lodha-acenza.webp" alt="Lodha Acenza"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Acenza</h3>
-                  <p>At Andheri East</p>
-                  <span>3 & 4 BHK Apartment</span>
-                  <strong>Starts at ₹ 5.80 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-acenza/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-royale-dombivli/"><img src="images/project-villa-royale.webp" alt="Villa Royale Dombivli"></a>
-               <div class="similar-project-body">
-                  <h3>Villa Royale Dombivli</h3>
-                  <p>At Dombivli</p>
-                  <span>Villa</span>
-                  <strong>Starts at ₹ 2.33 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-royale-dombivli/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-crown-kolshet/"><img src="images/project-lodha-crown-kolshet.webp" alt="Lodha Crown Kolshet"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Crown Kolshet</h3>
-                  <p>At Thane</p>
-                  <span>2 BHK Apartment</span>
-                  <strong>Starts at ₹ 1.02 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-crown-kolshet/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-elaris/"><img src="images/project-lodha-elaris.webp" alt="Lodha Elaris"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Elaris</h3>
-                  <p>At Vikhroli</p>
-                  <span>4 BHK Apartment</span>
-                  <strong>Starts at ₹ 8 Cr*</strong>
-                  <a class="similar-project-btn" href="../lodha-elaris/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-riservo/"><img src="images/project-lodha-riservo.webp" alt="Lodha Riservo"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Riservo</h3>
-                  <p>At Vikhroli</p>
-                  <span>3 BHK Apartment</span>
-                  <strong>Starts at ₹ 3.79 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-riservo/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-villa-cerro/"><img src="images/project-lodha-villa-cerro.webp" alt="Lodha Villa Cerro"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Villa Cerro</h3>
-                  <p>At Khopoli</p>
-                  <span>Villa Cerro</span>
-                  <strong>Starts at ₹ 6 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-villa-cerro/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-bellevue/"><img src="images/project-lodha-bellevue.webp" alt="Lodha Bellevue"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Bellevue</h3>
-                  <p>At Mahalaxmi</p>
-                  <span>3, 4 & 5 BHK Apartment</span>
-                  <strong>Starts at ₹ 4.8 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-bellevue/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-opulis/"><img src="images/project-lodha-opulis.webp" alt="Lodha Opulis"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Opulis</h3>
-                  <p>At Dombivli</p>
-                  <span>3 BHK Apartment</span>
-                  <strong>Starts at ₹ 1.45 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-opulis/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-casa-belvedere/"><img src="images/project-lodha-aureus.webp" alt="Lodha Casa Belvedere"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Casa Belvedere</h3>
-                  <p>At Dombivli</p>
-                  <span>2 & 3 BHK Apartment</span>
-                  <strong>Starts at ₹ 89 Lakh* </strong>
-                  <a class="similar-project-btn" href="../lodha-casa-belvedere/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-crown/"><img src="images/project-lodha-crown.webp" alt="Lodha Crown"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Crown</h3>
-                  <p>At Dombivli</p>
-                  <span>1 & 2 BHK Apartment</span>
-                  <strong>Starts at ₹ 39 Lakh* </strong>
-                  <a class="similar-project-btn" href="../lodha-crown/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-hanging-gardens/"><img src="images/project-lodha-hanging-gardens.webp" alt="Lodha Hanging Gardens"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Hanging Gardens</h3>
-                  <p>At Dombivli</p>
-                  <span>3, 4 & 5 BHK Apartment</span>
-                  <strong>Starts at ₹ 2.40 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-hanging-gardens/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-sernity/"><img src="images/project-lodha-sernity.webp" alt="Lodha Sernity"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Sernity</h3>
-                  <p>At Dombivli</p>
-                  <span>3 & 4 BHK Apartment</span>
-                  <strong>Starts at ₹ 1.49 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-sernity/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-alibaug/"><img src="images/project-lodha-alibaug.webp" alt="Lodha Alibaug"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Alibaug</h3>
-                  <p>At Alibaug</p>
-                  <span>3, 4 & 5 BHK Apartment</span>
-                  <strong>Starts at ₹ 11 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-alibaug/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-amara/"><img src="images/project-lodha-amara.webp" alt="Lodha Amara"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Amara</h3>
-                  <p>At Thane West</p>
-                  <span>2 & 3 BHK Apartment</span>
-                  <strong>Starts at ₹ 1.40 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-amara/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-sterling/"><img src="images/project-lodha-palava.webp" alt="Lodha Sterling"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Sterling</h3>
-                  <p>At Thane West</p>
-                  <span>2, 3 & 4 BHK Apartment</span>
-                  <strong>Starts at ₹ 2.15 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-sterling/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-verro/"><img src="images/project-lodha-sterling.webp" alt="Lodha Verro"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Verro</h3>
-                  <p>At Matunga</p>
-                  <span>3 & 4 BHK Apartment</span>
-                  <strong>Starts at ₹ 9.70 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-verro/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-adrina/"><img src="images/project-lodha-ncp.webp" alt="Lodha Adrina"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Adrina</h3>
-                  <p>At Adrina</p>
-                  <span>4 & 5 BHK Apartment</span>
-                  <strong>Starts at ₹ 6.99 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-adrina/">Know More</a>
-               </div>
-            </article>
-            <article class="similar-project-card">
-               <a href="../lodha-divino/"><img src="images/project-lodha-divino.webp" alt="Lodha Divino"></a>
-               <div class="similar-project-body">
-                  <h3>Lodha Divino</h3>
-                  <p>At Matunga</p>
-                  <span>2, 3 & 4 BHK Apartment</span>
-                  <strong>Starts at ₹ 3.86 Cr* </strong>
-                  <a class="similar-project-btn" href="../lodha-divino/">Know More</a>
-               </div>
-            </article>
 
-               </div>
-            </div>
-         </div>
-               <script>
-            (function () {
-               function setupSimilarProjects() {
-                  document.querySelectorAll('.similar-projects-static').forEach(function (section) {
-                     var track = section.querySelector('.similar-track');
-                     if (!track || track.getAttribute('data-slider-ready') === 'true') return;
-                     removeDuplicateSimilarProjects(track);
-                     var cards = Array.prototype.slice.call(track.querySelectorAll('.similar-project-card'));
-                     if (!cards.length) return;
-
-                     track.setAttribute('data-slider-ready', 'true');
-                     track.similarIndex = 0;
-                     updateSimilarProjectPosition(track);
-                     initializeSimilarProjectCards(cards);
-
-                     window.addEventListener('resize', function () {
-                        updateSimilarProjectPosition(track);
-                     });
-
-                     section.addEventListener('mouseenter', function () {
-                        window.clearInterval(track.similarAutoTimer);
-                     });
-                     section.addEventListener('mouseleave', function () {
-                        startSimilarProjectAuto(track);
-                     });
-
-                     startSimilarProjectAuto(track);
-                  });
-               }
-
-               function initializeSimilarProjectCards(cards) {
-                  Array.prototype.forEach.call(cards, function (card) {
-                     card.addEventListener('click', function (event) {
-                        if (event.target.closest('a')) return;
-                        var link = card.querySelector('a[href]');
-                        if (link) window.location.href = link.href;
-                     });
-                  });
-               }
-
-               function removeDuplicateSimilarProjects(track) {
-                  var seenProjects = {};
-                  Array.prototype.slice.call(track.querySelectorAll('.similar-project-card')).forEach(function (card) {
-                     var link = card.querySelector('a[href]');
-                     var key = link ? link.href.replace(/\/$/, '') : card.textContent.trim();
-                     if (seenProjects[key]) {
-                        card.parentNode.removeChild(card);
-                        return;
-                     }
-                     seenProjects[key] = true;
-                  });
-               }
-
-               function getSimilarProjectStep(track) {
-                  var card = track.querySelector('.similar-project-card');
-                  if (!card) return 0;
-                  var styles = window.getComputedStyle(track);
-                  var gap = parseFloat(styles.columnGap || styles.gap || 0) || 0;
-                  return card.getBoundingClientRect().width + gap;
-               }
-
-               function getSimilarProjectMoveCount() {
-                  return window.matchMedia('(max-width: 767px)').matches ? 1 : 3;
-               }
-
-               function updateSimilarProjectPosition(track) {
-                  var cards = track.querySelectorAll('.similar-project-card');
-                  var maxStart = Math.max(0, cards.length - getSimilarProjectMoveCount());
-                  track.similarIndex = Math.min(track.similarIndex || 0, maxStart);
-                  track.style.transform = 'translateX(' + (-track.similarIndex * getSimilarProjectStep(track)) + 'px)';
-               }
-
-               function moveSimilarProjects(track, direction) {
-                  var cards = track.querySelectorAll('.similar-project-card');
-                  if (!cards.length) return;
-                  var moveBy = getSimilarProjectMoveCount();
-                  var maxStart = Math.max(0, cards.length - moveBy);
-                  var nextIndex = (track.similarIndex || 0) + (direction * moveBy);
-                  if (nextIndex > maxStart) nextIndex = 0;
-                  if (nextIndex < 0) nextIndex = maxStart;
-                  track.similarIndex = nextIndex;
-                  updateSimilarProjectPosition(track);
-               }
-
-               function startSimilarProjectAuto(track) {
-                  window.clearInterval(track.similarAutoTimer);
-                  track.similarAutoTimer = window.setInterval(function () {
-                     moveSimilarProjects(track, 1);
-                  }, 3000);
-               }
-
-               window.similarProjectMove = function (button, direction) {
-                  var section = button.closest('.similar-projects-static');
-                  var track = section && section.querySelector('.similar-track');
-                  if (!track) return;
-                  moveSimilarProjects(track, direction);
-                  startSimilarProjectAuto(track);
-               };
-
-               if (document.readyState === 'loading') {
-                  document.addEventListener('DOMContentLoaded', setupSimilarProjects);
-               } else {
-                  setupSimilarProjects();
-               }
-            })();
-         </script>
-</section>
     <span class="d-block section-heading-sub1 text-capitalize">RERA Information</span>
     <div class="row">
     <div class="col-md-12">
@@ -1254,6 +864,38 @@ document.addEventListener('click', function (event) {
 }, true);
 </script>
 
+<script>
+// Form submission handler - redirect to thank you page
+document.addEventListener('DOMContentLoaded', function() {
+    var allForms = document.querySelectorAll('form.form-side');
+    allForms.forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+            }
+            // Collect form data
+            var formData = new FormData(form);
+            // Send form data via fetch
+            fetch(form.action || window.location.href, {
+                method: 'POST',
+                body: formData
+            }).then(function() {
+                window.location.href = 'thank-you.html';
+            }).catch(function() {
+                // Redirect to thank you page even if fetch fails (static site)
+                window.location.href = 'thank-you.html';
+            });
+            // Fallback redirect after 2 seconds
+            setTimeout(function() {
+                window.location.href = 'thank-you.html';
+            }, 2000);
+        });
+    });
+});
+</script>
 
 
 </body></html>

@@ -865,36 +865,51 @@ document.addEventListener('click', function (event) {
 </script>
 
 <script>
-// Form submission handler - redirect to thank you page
-document.addEventListener('DOMContentLoaded', function() {
-    var allForms = document.querySelectorAll('form.form-side');
-    allForms.forEach(function(form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Submitting...';
-            }
-            // Collect form data
-            var formData = new FormData(form);
-            // Send form data via fetch
-            fetch(form.action || window.location.href, {
-                method: 'POST',
-                body: formData
-            }).then(function() {
-                window.location.href = 'thank-you.html';
-            }).catch(function() {
-                // Redirect to thank you page even if fetch fails (static site)
-                window.location.href = 'thank-you.html';
+// Form submission handler - send to Google Sheet & redirect to thank you page
+(function() {
+    // IMPORTANT: Replace this URL with your deployed Google Apps Script Web App URL
+    var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxTIp65qKKT9Jx9XS9OKYYTgkgDWkP2fo3GrwuMqVn03cJ2lsjIoAc41KHuGFO6_uw/exec';
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var allForms = document.querySelectorAll('form.form-side');
+        allForms.forEach(function(form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Submitting...';
+                }
+
+                // Collect form data
+                var formData = new FormData(form);
+                // Add sheet name and email flag
+                formData.append('formGoogleSheetName', 'responses');
+                formData.append('formGoogleSendEmail', 'true');
+
+                // Send to Google Apps Script
+                fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                }).then(function(response) {
+                    return response.json();
+                }).then(function(data) {
+                    console.log('Form submitted successfully:', data);
+                    window.location.href = 'thank-you.html';
+                }).catch(function(error) {
+                    console.error('Submission error:', error);
+                    // Still redirect to thank you page
+                    window.location.href = 'thank-you.html';
+                });
+
+                // Fallback redirect after 5 seconds in case of network issues
+                setTimeout(function() {
+                    window.location.href = 'thank-you.html';
+                }, 5000);
             });
-            // Fallback redirect after 2 seconds
-            setTimeout(function() {
-                window.location.href = 'thank-you.html';
-            }, 2000);
         });
     });
-});
+})();
 </script>
 
 
